@@ -1,9 +1,20 @@
-<!-- Stocktwits Widget BEGIN -->
-<div class="stocktwits-widget">
-  <script async src="https://widgets-api.stocktwits-cdn.com/loader.js">
+// StocktwitsWidget.jsx
+import React, { useEffect, useRef, memo } from "react";
+
+function StocktwitsWidget() {
+  const container = useRef(null);
+
+  useEffect(() => {
+    if (!container.current) return;
+    container.current.innerHTML = "";
+    const script = document.createElement("script");
+    script.src = "https://widgets-api.stocktwits-cdn.com/loader.js";
+    script.type = "text/javascript";
+    script.async = true;
+    script.innerHTML = `
 {
-  "assetClass": "equity",
-  "colorTheme": "dark",
+  "assetClass": "all",
+  "colorTheme": "light",
   "location": "US",
   "logos": true,
   "quantity": 10,
@@ -11,6 +22,11 @@
   "transparent": false,
   "widget": "cards"
 }
-  </script>
-</div>
-<!-- Stocktwits Widget END -->
+    `;
+    container.current.appendChild(script);
+  }, []);
+
+  return <div className="stocktwits-widget" ref={container} />;
+}
+
+export default memo(StocktwitsWidget);
